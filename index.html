@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Processor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="upload-row">
+      <label for="file-input" class="btn">upload image</label>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+
+    <div class="input-row">
+      <input type="number" id="num-input" step="1" value="1">
+      <label for="num-input"> colours used in the original</label>
+    </div>
+
+    <div class="images-row">
+      <div class="image-box">
+        <span class="placeholder-text" id="original-placeholder">original image</span>
+        <img id="original-img" hidden>
+      </div>
+      <div class="image-box">
+        <span class="placeholder-text" id="new-placeholder">new image</span>
+        <img id="processed-img" hidden>
+      </div>
+    </div>
+
+    <div class="process-row">
+      <button class="btn" id="process-btn" disabled>recolour</button>
+    </div>
+
+    <div class="info-box">
+      <pre id="info-text">...</pre>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
