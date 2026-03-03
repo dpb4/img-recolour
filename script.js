@@ -5,7 +5,7 @@ const processedImg = document.getElementById('processed-img');
 const newPlaceholder = document.getElementById('new-placeholder');
 const processBtn = document.getElementById('process-btn');
 const infoText = document.getElementById('info-text');
-const colorCount = parseInt(document.getElementById('num-input').value, 10);
+let colorCount = parseInt(document.getElementById('num-input').value, 10);
 
 let uploadedImage = null; // raw Image object, usable for canvas drawing
 
@@ -42,6 +42,7 @@ fileInput.addEventListener('change', (e) => {
 // ── 2. Handle processing ──────────────────────────────────────────────────────
 processBtn.addEventListener('click', () => {
   if (!uploadedImage) return;
+  let colorCount = parseInt(document.getElementById('num-input').value, 10);
 
   // Draw original onto an offscreen canvas
   const canvas = document.createElement('canvas');
