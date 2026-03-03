@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image Processor</title>
+  <title>Quantize Colours</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="/cat2.png">
 </head>
 
 <body>
@@ -20,6 +21,10 @@
     <div class="input-row">
       <input type="number" id="num-input" step="1" value="1">
       <label for="num-input"> colours used in the original</label>
+      <div id="quantbutton">
+        <input class=checkboxes type="checkbox" id="quant" value="true">
+      </div>
+      <label for="quant"> is already quantized</label>
     </div>
 
     <div class="images-row">
@@ -38,7 +43,7 @@
     </div>
 
     <div class="info-box">
-      <pre id="info-text">...</pre>
+      <pre id="info-text">hello</pre>
     </div>
 
   </div>

@@ -46,13 +46,57 @@ button.btn:disabled {
   gap: 10px;
 }
 
-.input-row input {
+#num-input {
   font-family: monospace;
   font-size: 1rem;
   border: 2px solid #000;
   padding: 6px 10px;
   width: 80px;
 }
+
+#quantbutton {
+  font-family: monospace;
+  font-size: 1rem;
+  border: 2px solid #000;
+  padding: 6px 10px;
+  display: flex;
+  width: 40;
+  align-content: center;
+}
+
+/* 
+input[type=checkbox] {
+  display: none;
+}
+
+input[type=checkbox]+label {
+  padding-left: 30px;
+  position: relative;
+}
+
+input[type=checkbox]+label::before {
+  display: block;
+  border: 1px solid #999;
+  left: 3px;
+  top: 3px;
+  height: 14px;
+  width: 14px;
+  content: "";
+  position: absolute;
+  line-height: 14px;
+}
+
+input[type=checkbox]:invalid+label {
+  color: red;
+}
+
+input[type=checkbox]:invalid+label::before {
+  border-color: red;
+}
+
+input[type=checkbox]:checked+label::before {
+  content: "x";
+} */
 
 /* --- Side-by-side image boxes --- */
 .images-row {

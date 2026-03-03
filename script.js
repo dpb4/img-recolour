@@ -6,6 +6,7 @@ const newPlaceholder = document.getElementById('new-placeholder');
 const processBtn = document.getElementById('process-btn');
 const infoText = document.getElementById('info-text');
 let colorCount = parseInt(document.getElementById('num-input').value, 10);
+let quantized = document.getElementById('quantbutton').checked;
 
 let uploadedImage = null; // raw Image object, usable for canvas drawing
 
@@ -36,7 +37,7 @@ fileInput.addEventListener('change', (e) => {
   newPlaceholder.hidden = false;
   classifiedColors = [];
   pastColors = [];
-  infoText.textContent = 'info about what was processed';
+  infoText.textContent = 'hello';
 });
 
 // ── 2. Handle processing ──────────────────────────────────────────────────────
@@ -53,7 +54,7 @@ processBtn.addEventListener('click', () => {
 
   let imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
-  if (classifiedColors.length === 0) {
+  if (classifiedColors.length === 0 || classifiedColors.length !== colorCount) {
     classifiedColors = classify(imageData, colorCount);
     console.log(classifiedColors);
   }
@@ -138,10 +139,26 @@ function match(pixelColor, options) {
 }
 
 function classify(imageData, num) {
-  let cols = Array.from({ length: num }, randomColor);
-  let groupings = Array.from({ length: num }, () => []);
+  let cols = Array.from({ length: num }, () => { let c = randomColor(); console.log(c); return c; });
+
+  let quantized = document.getElementById('quantbutton').checked;
+  let increment = 0;
+  let start = 0;
+  if (quantized) {
+    increment = 255.0 / (num === 1 ? 1 : (num - 1));
+  } else {
+    increment = 255.0 / num;
+    start = increment / 2;
+  }
+  for (let c = 0; c < num; c++) {
+    cols[c] = col(increment * c + start, increment * c + start, increment * c + start);
+  }
+
+  let groupings;
 
   for (let i = 0; i < 10; i++) {
+    groupings = Array.from({ length: num }, () => []);
+
     for (let p = 0; p < imageData.data.length; p += 4) {
       let minC = 0;
       let minDist = Infinity;
@@ -154,6 +171,9 @@ function classify(imageData, num) {
       groupings[minC].push(col(imageData.data[p], imageData.data[p + 1], imageData.data[p + 2]));
     }
 
+    // console.log("lengths:")
+    // groupings.map((g) => console.log(g.length));
+
     for (let g = 0; g < num; g++) {
       let total = col(0, 0, 0);
       for (let p of groupings[g]) {
@@ -161,22 +181,29 @@ function classify(imageData, num) {
         total.g += p.g;
         total.b += p.b;
       }
+      if (groupings[g].length === 0) {
+        cols[g] = randomColor();
+        continue;
+      }
       cols[g] = col(
         total.r / groupings[g].length,
         total.g / groupings[g].length,
         total.b / groupings[g].length
       );
     }
-
-    groupings = Array.from({ length: num }, () => []);
   }
 
-  for (c of cols) {
-    if (isNaN(c.r) || isNaN(c.g) || isNaN(c.b)) {
-      console.log("retrying classification");
+  console.log("lengths:")
+  groupings.map((g) => console.log(g.length));
+  // console.log(cols);
+
+  for (let g of groupings) {
+    if (g.length === 0) {
+      console.log("\nretrying classification\n");
       return classify(imageData, num);
     }
   }
-
+  let total = imageData.data.length / 4;
+  pastColors.unshift("[debug] groupings: " + groupings.map((x) => (x.length / total * 100).toFixed(1) + "%").join(", "));
   return cols;
 }
